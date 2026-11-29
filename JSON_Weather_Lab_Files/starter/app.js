@@ -31,7 +31,7 @@ const WEATHER_CODES = {
   45: "Fog",
   48: "Freezing fog",
   61: "Light rain",
-  71: "Light snow"
+  71: "Light snow",
 };
 // TODO 3 (your turn): Add one <li> to #forecast for each day, like this:
 //   2026-11-23: Fog, low 3.3°F, high 32.2°F
@@ -45,3 +45,61 @@ const WEATHER_CODES = {
 // TODO 4c (your turn): Use filter() to count the days with wind of 10 or
 //   more, and show "Windy days (10+ mph): 2" in #windy.
 // TODO 4d (your turn): Show days in #output as JSON indented by 2 spaces.
+let wxData = getWxData();
+console.log(`Steve: ${wxData}`);
+
+const wx = getWxData();
+
+obj = JSON.parse(wx);
+
+console.log(obj.latitude);
+function getWxData() {
+  return `
+    "latitude": 47.48983,
+    "longitude": -111.31442,
+    "generationtime_ms": 1.484513282775879,
+    "utc_offset_seconds": -25200,
+    "timezone": "America/Denver",
+    "timezone_abbreviation": "GMT-7",
+    "elevation": 1015,
+    "daily_units": {
+        "time": "iso8601",
+        "weather_code": "wmo code",
+        "temperature_2m_min": "°F",
+        "temperature_2m_max": "°F",
+        "wind_speed_10m_max": "mp/h"
+    },
+    "daily": {
+        "time": [
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-26"
+        ],
+        "weather_code": [
+            45,
+            3,
+            3,
+            3
+        ],
+        "temperature_2m_min": [
+            3.3,
+            20.7,
+            25.2,
+            25.4
+        ],
+        "temperature_2m_max": [
+            32.2,
+            37.5,
+            38.6,
+            43.2
+        ],
+        "wind_speed_10m_max": [
+            2.8,
+            5,
+            11.6,
+            23.5
+        ]
+    }
+}`;
+}
