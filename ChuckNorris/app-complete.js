@@ -6,7 +6,7 @@ getJokeBtn.addEventListener("click", getJoke);
 
 //API Request
 async function getJoke() {
-  const url = "https://api.chucknorris.io/jokes/random";
+  const url = "https://api.chucknorris.io/jokes/random?category=dev";
   try {
     jokeDisplay.innerHTML = "<p>Loading...</p>";
 
