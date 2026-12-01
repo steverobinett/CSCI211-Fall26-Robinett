@@ -1,3 +1,5 @@
+// in lab - add this script in index.html
+
 const JOKE_URL = 'https://api.chucknorris.io/jokes/random?category=dev';
 
 async function loadJoke() {
